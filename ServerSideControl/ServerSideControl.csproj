@@ -67,10 +67,17 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="CSS\Select.css" />
+    <EmbeddedResource Include="JS\Select.js" />
+    <EmbeddedResource Include="JS\dummy.js" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Controls\Select.cs" />
+    <Compile Include="Controls\Select\Events.cs" />
+    <Compile Include="Controls\Select\Properties.cs" />
+    <Compile Include="Controls\Select\RegisterClientResource.cs" />
+    <Compile Include="Controls\Select\Core.cs" />
+    <Compile Include="Controls\Select\Render.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

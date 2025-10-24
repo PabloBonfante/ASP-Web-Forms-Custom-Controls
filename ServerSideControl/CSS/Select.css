@@ -1,0 +1,54 @@
+﻿/*.zr-select > details[open] > .zr-select-container {
+    display: block;
+}
+
+.zr-select .zr-select-container {
+    display: none;
+}*/
+
+.zr-select ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.zr-select nav ul {
+    display: flex;
+}
+
+.zr-select input[type=search],
+.zr-select button[type=button] {
+    width: 100%;
+}
+
+.zr-select input[type=checkbox],
+.zr-select input[type=radio] {
+    pointer-events: none;
+}
+
+.zr-select label {
+    cursor: pointer;
+}
+
+.zr-select li {
+    position: relative;
+    display: flex;
+    gap: 5px;
+}
+
+.zr-select label::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    content: "";
+}
+
+.zr-select-container{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 5px;
+}
