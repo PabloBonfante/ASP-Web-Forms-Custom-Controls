@@ -27,5 +27,10 @@ namespace ServerSideControl.Controls
             EventHandler handler = (EventHandler)base.Events[EventClick];
             if (handler != null) handler(this, e);
         }
+
+        private void Clear_Click(object sender, EventArgs e)
+        {
+            ClearSelectedItems();
+        }
     }
 }

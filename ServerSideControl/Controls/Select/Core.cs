@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -26,5 +27,15 @@ namespace ServerSideControl.Controls
         //{
         //    output.Write(Text);
         //}
+
+        public void ClearSelectedItems() 
+        {
+            Items
+            .Cast<ListItem>()
+            .ToList()
+            .Where(item => item.Selected)
+            .ToList()
+            .ForEach(item => item.Selected = false);
+        }
     }
 }

@@ -22,14 +22,14 @@ namespace ServerSideControl.Controls
             string cssResource = "ServerSideControl.CSS.Select.css",
                    jsResource = "ServerSideControl.JS.Select.js";
 
-            // Registrar JS solo una vez
+            // Registrar JS
             if (!Page.ClientScript.IsClientScriptIncludeRegistered(jsResource))
             {
                 Page.ClientScript.RegisterClientScriptInclude(jsResource,
                     Page.ClientScript.GetWebResourceUrl(this.GetType(), jsResource));
             }
 
-
+            // Registro el CSS
             if (HttpContext.Current.Items[cssResource] == null)
             {
                 string cssUrl = Page.ClientScript.GetWebResourceUrl(this.GetType(), cssResource);

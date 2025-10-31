@@ -6,7 +6,7 @@ using System.Web.UI.WebControls;
 
 namespace ServerSideControl.Controls
 {
-    public partial class Select
+    public partial class Select 
     {
         protected override HtmlTextWriterTag TagKey => HtmlTextWriterTag.Div;
         protected override void AddAttributesToRender(HtmlTextWriter writer)
@@ -18,6 +18,79 @@ namespace ServerSideControl.Controls
         {
             RenderItems(output);
         }
+
+        //protected internal void RenderItems(HtmlTextWriter writer)
+        //{
+        //    ListItemCollection liCollection = Items;
+        //    int n = liCollection.Count;
+
+        //    if (n > 0)
+        //    {
+        //        string MainId = $"{ID}_Main";
+
+        //        //writer.AddAttribute(HtmlTextWriterAttribute.Class, "zr-dropdown");
+        //        writer.AddAttribute(HtmlTextWriterAttribute.Type, "button");
+        //        writer.AddAttribute(HtmlTextWriterAttribute.Onclick, $"{MainId}.hidden^=1");
+        //        writer.RenderBeginTag("button");
+        //        writer.Write(GetButtonText());
+        //        writer.RenderEndTag(); // </button>
+
+        //        writer.AddAttribute(HtmlTextWriterAttribute.Id, MainId);
+        //        writer.AddAttribute(HtmlTextWriterAttribute.Class, "zr-select-container");
+        //        writer.AddAttribute("hidden", "");
+        //        writer.RenderBeginTag(HtmlTextWriterTag.Div);// Container
+
+        //        // --- input ---
+        //        writer.AddAttribute(HtmlTextWriterAttribute.Type, "search");
+        //        //writer.AddAttribute(HtmlTextWriterAttribute.Class, "form-control");
+        //        writer.AddAttribute("placeholder", "Buscar...");
+        //        writer.AddAttribute("aria-label", "Ingrese un valor a buscar");
+        //        writer.RenderBeginTag(HtmlTextWriterTag.Input);
+        //        writer.RenderEndTag();
+
+        //        // <ul class="zr-options dropdown-menu">
+        //        //writer.AddAttribute(HtmlTextWriterAttribute.Class, "zr-options");
+        //        writer.RenderBeginTag(HtmlTextWriterTag.Ul);
+
+        //        for (int i = 0; i < n; i++)
+        //        {
+        //            ListItem li = liCollection[i];
+        //            if (!li.Enabled) continue;
+
+        //            //writer.AddAttribute(HtmlTextWriterAttribute.Class, "zr-item");
+        //            writer.RenderBeginTag(HtmlTextWriterTag.Li); // <li>
+
+        //            string inputId = $"{ID}_Item_{i}";
+
+        //            // --- input ---
+        //            writer.AddAttribute(HtmlTextWriterAttribute.Id, inputId);
+        //            writer.AddAttribute(HtmlTextWriterAttribute.Name, IsMultiSelect ? $"{UniqueID}_{i}" : UniqueID);
+        //            writer.AddAttribute(HtmlTextWriterAttribute.Type, IsMultiSelect ? "checkbox" : "radio");
+        //            //writer.AddAttribute(HtmlTextWriterAttribute.Class, "form-check-input me-1");
+        //            writer.AddAttribute(HtmlTextWriterAttribute.Value, li.Value ?? string.Empty, true);
+        //            if (li.Selected) writer.AddAttribute(HtmlTextWriterAttribute.Checked, "checked");
+        //            writer.RenderBeginTag(HtmlTextWriterTag.Input);
+        //            writer.RenderEndTag();
+
+        //            // --- label ---
+        //            writer.AddAttribute(HtmlTextWriterAttribute.For, inputId);
+        //            //writer.AddAttribute(HtmlTextWriterAttribute.Class, "form-check-label stretched-link");
+        //            writer.RenderBeginTag(HtmlTextWriterTag.Label);
+        //            HttpUtility.HtmlEncode(li.Text, writer);
+        //            writer.RenderEndTag();
+
+        //            writer.RenderEndTag(); // </li>
+
+        //            if (Page != null)
+        //                Page.ClientScript.RegisterForEventValidation(UniqueID, li.Value);
+        //        }
+
+        //        writer.RenderEndTag(); // </ul>
+        //        RenderPaginator(writer);
+        //        writer.RenderEndTag(); // </div>
+        //    }
+        //}
+
 
         protected internal void RenderItems(HtmlTextWriter writer)
         {
@@ -37,55 +110,26 @@ namespace ServerSideControl.Controls
 
                 writer.AddAttribute(HtmlTextWriterAttribute.Id, MainId);
                 writer.AddAttribute(HtmlTextWriterAttribute.Class, "zr-select-container");
-                writer.AddAttribute("hidden", "");
+                if(!Open) writer.AddAttribute("hidden", "");
                 writer.RenderBeginTag(HtmlTextWriterTag.Div);// Container
 
                 // --- input ---
-                writer.AddAttribute(HtmlTextWriterAttribute.Type, "search");
-                //writer.AddAttribute(HtmlTextWriterAttribute.Class, "form-control");
-                writer.AddAttribute("placeholder", "Buscar...");
-                writer.AddAttribute("aria-label", "Ingrese un valor a buscar");
-                writer.RenderBeginTag(HtmlTextWriterTag.Input);
-                writer.RenderEndTag();
+                var tb_Search = new TextBox();
+                tb_Search.ID = $"Tb_Search_{ID}";
+                tb_Search.TextMode = TextBoxMode.Search;
+                tb_Search.Attributes.Add("placeholder", "Buscar...");
+                tb_Search.Attributes.Add("aria-label", "Ingrese un valor a buscar");
+                tb_Search.ToolTip = "Ingrese un valor a buscar.";
+                tb_Search.RenderControl(writer);
 
-                // <ul class="zr-options dropdown-menu">
-                //writer.AddAttribute(HtmlTextWriterAttribute.Class, "zr-options");
-                writer.RenderBeginTag(HtmlTextWriterTag.Ul);
+                var lb = new CheckBoxList();
+                lb.ID = $"CBL_{ID}";
+                lb.RepeatLayout = RepeatLayout.UnorderedList;
+                lb.Items.AddRange(liCollection.Cast<ListItem>().ToArray());
+                lb.AutoPostBack = true;
+                //lb.SelectedIndexChanged += 
+                lb.RenderControl(writer);
 
-                for (int i = 0; i < n; i++)
-                {
-                    ListItem li = liCollection[i];
-                    if (!li.Enabled) continue;
-
-                    //writer.AddAttribute(HtmlTextWriterAttribute.Class, "zr-item");
-                    writer.RenderBeginTag(HtmlTextWriterTag.Li); // <li>
-
-                    string inputId = $"{ID}_Item_{i}";
-
-                    // --- input ---
-                    writer.AddAttribute(HtmlTextWriterAttribute.Id, inputId);
-                    writer.AddAttribute(HtmlTextWriterAttribute.Name, IsMultiSelect ? $"{UniqueID}_{i}" : UniqueID);
-                    writer.AddAttribute(HtmlTextWriterAttribute.Type, IsMultiSelect ? "checkbox" : "radio");
-                    //writer.AddAttribute(HtmlTextWriterAttribute.Class, "form-check-input me-1");
-                    writer.AddAttribute(HtmlTextWriterAttribute.Value, li.Value ?? string.Empty, true);
-                    if (li.Selected) writer.AddAttribute(HtmlTextWriterAttribute.Checked, "checked");
-                    writer.RenderBeginTag(HtmlTextWriterTag.Input);
-                    writer.RenderEndTag();
-
-                    // --- label ---
-                    writer.AddAttribute(HtmlTextWriterAttribute.For, inputId);
-                    //writer.AddAttribute(HtmlTextWriterAttribute.Class, "form-check-label stretched-link");
-                    writer.RenderBeginTag(HtmlTextWriterTag.Label);
-                    HttpUtility.HtmlEncode(li.Text, writer);
-                    writer.RenderEndTag();
-
-                    writer.RenderEndTag(); // </li>
-
-                    if (Page != null)
-                        Page.ClientScript.RegisterForEventValidation(UniqueID, li.Value);
-                }
-
-                writer.RenderEndTag(); // </ul>
                 RenderPaginator(writer);
                 writer.RenderEndTag(); // </div>
             }

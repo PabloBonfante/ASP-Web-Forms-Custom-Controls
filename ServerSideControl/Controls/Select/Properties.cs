@@ -32,6 +32,22 @@ namespace ServerSideControl.Controls
 
         [Bindable(true)]
         [Category("Data")]
+        [DefaultValue(false)]
+        [Localizable(true)]
+        public bool Open
+        {
+            get
+            {
+                return (bool)(ViewState["Open"] ?? false);
+            }
+            set
+            {
+                ViewState["Open"] = value;
+            }
+        }
+
+        [Bindable(true)]
+        [Category("Data")]
         [DefaultValue(0)]
         [Localizable(true)]
         public int CurrentPage
@@ -61,10 +77,5 @@ namespace ServerSideControl.Controls
                 ViewState["TotalPages"] = value;
             }
         }
-
-        // DataSource
-        public string DataSourceID { get; set; } = "";
-        public string DataTextField { get; set; } = "Text";
-        public string DataValueField { get; set; } = "Value";
     }
 }
