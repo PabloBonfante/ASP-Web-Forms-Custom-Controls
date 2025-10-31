@@ -33,13 +33,13 @@ namespace Client.Frm
         protected global::ServerSideControl.Controls.Select Select1;
 
         /// <summary>
-        /// Control Select2.
+        /// Control chkListCategories.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::ServerSideControl.Controls.Select Select2;
+        protected global::ServerSideControl.Controls.SearchCheckBoxList chkListCategories;
 
         /// <summary>
         /// Control CheckBoxList1.
@@ -49,5 +49,23 @@ namespace Client.Frm
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.CheckBoxList CheckBoxList1;
+
+        /// <summary>
+        /// Control DropDownList1.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList DropDownList1;
+
+        /// <summary>
+        /// Control asd.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button asd;
     }
 }
